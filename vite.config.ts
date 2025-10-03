@@ -6,6 +6,13 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
   plugins: [hydrogen(), oxygen(), reactRouter(), tsconfigPaths()],
+  css: {
+    modules: {
+      localsConvention: 'camelCase',
+      generateScopedName: '[name]__[local]___[hash:base64:5]',
+    },
+    devSourcemap: true,
+  },
   build: {
     // Allow a strict Content-Security-Policy
     // withtout inlining assets as base64:

@@ -4,6 +4,7 @@ import {
   Link,
 } from 'react-router';
 import type {Route} from './+types/_index';
+import styles from '../styles/_index.module.css';
 import {Suspense} from 'react';
 import {Image} from '@shopify/hydrogen';
 import type {
@@ -83,10 +84,13 @@ function FeaturedCollection({
       to={`/collections/${collection.handle}`}
     >
       {image && (
-        <div className="featured-collection-image">
+        <div className={`featured-collection-image ${styles.feature}`}>
           <Image data={image} sizes="100vw" />
         </div>
       )}
+      <div style={{backgroundColor: 'red', padding: '10px', margin: '10px'}}>
+        Test: CSS Module class name: {styles.feature}
+      </div>
       <h1>{collection.title}</h1>
     </Link>
   );
